@@ -1,0 +1,41 @@
+<!-- Save as index.html -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Just Motivate</title>
+<style>body{font-family:Inter;background:#071027;color:#e6eef6;margin:0;display:flex;align-items:center;justify-content:center;height:100vh} .card{background:#081a2b;padding:20px;border-radius:12px;max-width:640px;text-align:center} button{padding:10px 14px;border-radius:8px;border:none;background:#06b6d4;color:#012;cursor:pointer} .fav{margin-top:12px}</style>
+</head>
+<body>
+<div class="card">
+  <h1>Just Motivate</h1>
+  <div id="quote" style="font-size:18px;margin:18px 0">Click below for a quote</div>
+  <div id="author" style="color:#9fb4d9"></div>
+  <div style="margin-top:16px">
+    <button id="new">New Quote</button>
+    <button id="save" style="background:#34d399;color:#012;margin-left:8px">Save</button>
+  </div>
+  <div class="fav">
+    <h3>Saved</h3>
+    <ul id="favs"></ul>
+  </div>
+</div>
+
+<script>
+const quotes = [
+  {q:"The best time to plant a tree was 20 years ago. The second best time is now.", a:"Chinese Proverb"},
+  {q:"It always seems impossible until it's done.", a:"Nelson Mandela"},
+  {q:"Don't watch the clock; do what it does. Keep going.", a:"Sam Levenson"},
+  {q:"Action is the foundational key to all success.", a:"Pablo Picasso"},
+  {q:"Start where you are. Use what you have. Do what you can.", a:"Arthur Ashe"}
+];
+const qEl=document.getElementById('quote'), aEl=document.getElementById('author'), newBtn=document.getElementById('new'), saveBtn=document.getElementById('save'), favs=document.getElementById('favs');
+let current=null;
+let saved=JSON.parse(localStorage.getItem('jm_favs'))||[];
+
+function showRandom(){ current = quotes[Math.floor(Math.random()*quotes.length)]; qEl.textContent=current.q; aEl.textContent='— '+current.a; }
+function renderFavs(){ favs.innerHTML=''; saved.forEach(s=>{ const li=document.createElement('li'); li.textContent = s.q + ' — ' + s.a; favs.appendChild(li); }); localStorage.setItem('jm_favs', JSON.stringify(saved)); }
+newBtn.onclick=showRandom;
+saveBtn.onclick=()=>{ if(current) { saved.unshift(current); renderFavs(); } }
+renderFavs();
+</script>
+</body>
+</html>
